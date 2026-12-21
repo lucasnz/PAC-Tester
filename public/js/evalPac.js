@@ -235,7 +235,7 @@ function dnsResolve(host) {
             console.log(json);
         }
         //oReq.open("get", 'https://8.8.8.8/resolve?name=' + host, false);
-        oReq.open("get", '/resolve?name=' + host, false);
+        oReq.open("get", '/resolve?name=' + encodeURIComponent(host), false);
         try {
             oReq.send();
         }
