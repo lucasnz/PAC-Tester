@@ -93,8 +93,10 @@ function evalPac() {
  */
 function ensureSourceIp() {
     const field = document.getElementById("src_ip");
-    if (field.value.trim() != '')
+    if (field.value.trim() != '') {
+        console.log('Source IP is already set to "' + field.value.trim() + '" - skipping /ip lookup', true);
         return;
+    }
     let ip = '';
     const oReq = new XMLHttpRequest();
     oReq.open("get", '/ip', false);   // synchronous, same approach as dnsResolve()
@@ -104,15 +106,15 @@ function ensureSourceIp() {
             ip = oReq.responseText.trim();
     }
     catch(e) {
-        appendLine('Error: IP Address lookup failed: ' + e.message, true);
+        console.log('Error: IP Address lookup failed: ' + e.message, true);
     }
     if (isValidIpAddress(ip)) {
         field.value = ip;
-        appendLine('Source IP was blank - set to ' + ip + ' from /ip', true);
+        console.log('Source IP was blank - set to ' + ip + ' from /ip', true);
     }
     else {
         field.value = '127.0.0.1';
-        appendLine('Source IP was blank and no IPv4 address was available' +
+        console.log('Source IP was blank and no IPv4 address was available' +
                    (ip ? ' (/ip returned ' + ip + ')' : '') + ' - using 127.0.0.1', true);
     }
 }
