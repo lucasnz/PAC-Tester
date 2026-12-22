@@ -23,6 +23,7 @@ function evalPac() {
             mode: "javascript"
          });
     }
+    ensureSourceIp();
     // normally the script will be in the codeMirror, but if it's disabled for some reason get it from the textarea.
     let pac_script;
     if (myCodeMirror)
@@ -84,6 +85,36 @@ function evalPac() {
     updateResult(proxyStr, err);
     FindProxyForURL = undefined;
     return false;
+}
+/*
+ * If the Source IP box is blank, fill it from /ip before the PAC script runs.
+ * Falls back to 127.0.0.1 (what browsers typically return from myIpAddress() when
+ * no address can be determined) if /ip fails or returns a non-IPv4 address, e.g. IPv6.
+ */
+function ensureSourceIp() {
+    const field = document.getElementById("src_ip");
+    if (field.value.trim() != '')
+        return;
+    let ip = '';
+    const oReq = new XMLHttpRequest();
+    oReq.open("get", '/ip', false);   // synchronous, same approach as dnsResolve()
+    try {
+        oReq.send();
+        if (oReq.status == 200)
+            ip = oReq.responseText.trim();
+    }
+    catch(e) {
+        appendLine('Error: IP Address lookup failed: ' + e.message, true);
+    }
+    if (isValidIpAddress(ip)) {
+        field.value = ip;
+        appendLine('Source IP was blank - set to ' + ip + ' from /ip', true);
+    }
+    else {
+        field.value = '127.0.0.1';
+        appendLine('Source IP was blank and no IPv4 address was available' +
+                   (ip ? ' (/ip returned ' + ip + ')' : '') + ' - using 127.0.0.1', true);
+    }
 }
 function normalizeHostUrl(url) {
     // Browsers always have a lower case host name
