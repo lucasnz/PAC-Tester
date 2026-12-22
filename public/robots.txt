@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pactester.brdbnt.com/sitemap.txt

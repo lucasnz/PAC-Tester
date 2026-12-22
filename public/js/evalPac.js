@@ -130,7 +130,7 @@ function normalizeHostUrl(url) {
     return {host, url};
 }
 function updateResult(text, err) {
-    document.getElementById("result").innerHTML = text;
+    document.getElementById("result").textContent = text;
     if (err) {
         document.getElementById("result").classList.add("err");
     }
@@ -167,6 +167,7 @@ function comparison(left, right, comparator) {
 }
 function replaceComparators(pac_script) {
     const matches = [];
+    let match;
     pac_script = removeComments(pac_script);
     let temp_pac_script = pac_script;
     // remove end chars from strings
