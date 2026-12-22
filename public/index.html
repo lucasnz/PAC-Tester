@@ -1,0 +1,137 @@
+<!doctype html>
+<head>
+    <title>PAC Tester - WPAD / Proxy Auto-Config (PAC) File Tester</title>
+    <meta name="title" content="PAC Tester - Proxy PAC / WPAD File Tester">
+    <meta name="description" content="PAC Tester enables you to validate Proxy Auto-Config (PAC) and Web Proxy Auto-Discovery (WPAD) scripts. Outputting the resulting proxy and providing debugging.">
+    <meta name="keywords" content="PAC Tester, Proxy PAC, Proxy auto-config, Web Proxy Auto-Discovery, WPAD, PAC Parser, PAC Validator">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv='content-language' content='en'>
+    <meta name="language" content="English">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <!-- https://codemirror.net/5/
+        https://cdnjs.com/libraries/codemirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/codemirror.min.css" integrity="sha512-yAvYFCgl0jKssk1XXo079Ec7sVXfN3OIotWiUP7zTrHhcRxMgRnEFjYhesnBZSfYPkd3sX7BmVTaWQLXvITMnQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/addon/lint/lint.min.css" integrity="sha512-bfa1NKQKC/ytQSvZAqmdhn61tSpSyVQ1nkp41fkhDsPeG3jTvd36smZdLYv4Zs7gXHjNwTk0yDvS1nMfVzwwlw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/codemirror.min.js" integrity="sha512-2GhuAIxcoXqN+nBSa8DZSpChVQNliC1wHHgTE6BEkISu+0+3ywUEF5RJrmWyD67Kxm6XjJkULfpU8hdzLMuFhA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/mode/javascript/javascript.min.js" integrity="sha512-k1xN8Ok3EjJVqkyue+rrYB9WJi34a101SAdtjJGS4sM0ZSFTb7IBseqeCL4OcKzmQRmtrKIYqVROZYIpHXc3Mg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/addon/lint/lint.min.js" integrity="sha512-lXcl97MDW/i/BsKkQ6J4M3iSNyIpGyEdbIZTMM77cwtxoDZDABxH/7n3G3Sidx/Bjrpa1KrX8dfNPnAqafQjmw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/addon/lint/javascript-lint.min.js" integrity="sha512-vufh0065C+cHPT+bT8GQ/d+BEPy2jDo6+keYz5tkItcceZ2Irt+2ntHNetbAFoVfr9+pcyIBnSkVCQ3ojl+/Tg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- https://cdnjs.com/libraries/jshint -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jshint/2.13.6/jshint.min.js" integrity="sha512-MCUpdWtSMK1rm+4sWFpfFuz4UTpXEud5p236Otyw1Ea4kdVyNxy+eMHR76u7xfY5DlpDmOzgEhgDq1ZGLHqkCA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YSBXSSQMQW"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YSBXSSQMQW');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<html>
+    <body>
+    <div class="main">
+        <H1>Online Proxy PAC or WPAD File Tester</H1>
+        <div style="display: flex;">
+            <div class="col">
+                <H2>PAC File</H2>
+            </div>
+            <div class="col help">
+                <a href="/pacfunctions">PAC Functions Help</a>
+            </div>
+        </div>
+        <div class="script">
+            <textarea id="pac_script" name="pac_script">function FindProxyForURL(url, host)
+{
+    if (isPlainHostName(host) ||
+        dnsDomainIs(host, ".example.com") || host == "example.com" ||
+        shExpMatch(host, "(*.|)google.com") ||
+        isInNet(dnsResolve(host), "10.0.0.0", "255.0.0.0") || 
+        isInNet(myIpAddress(), "192.168.0.0", "255.255.0.0"))
+        	return "DIRECT";
+
+    if (shExpMatch(url, "ftp:*"))
+        return "PROXY ftp.proxy.com:3128";
+
+    return "PROXY webcache.domain.com:8080";
+}
+</textarea>
+        </div>
+        <div class="flex">
+            <div class="col">
+                <H2>URL</H2>
+                <input class="wide" id="url" name="url" type="text" value="https://wikipedia.org/wiki/Proxy_auto-config">
+            </div>
+            <div class="col">
+                <H2>Source IP Address</H2>
+                <input class="wide" id="src_ip" name="src_ip" type="text" value="">
+            </div>
+            <div class="col">
+                <H2>Override dnsResolve (Optional)</H2>
+                <input class="wide" id="dst_ip" name="dst_ip" type="text" value="">
+            </div>
+        </div>
+        <div class="p">
+            <button class="button" type="button" onclick="evalPac(); return false;">Test Proxy PAC</button>
+            <input  type="checkbox" id="logComp">Log comparison: ==, !=, &lt;, &gt;</input>
+        </div>
+        <div id="result" class="p pre result">&nbsp;</div>
+    </div>
+    <div id="output"></div>
+    <div class="bottom">
+        <div class="float_bottom">
+            <div class="p">The PAC script runs in your browser - it's never uploaded to our servers.</div>
+            <div class="p">For examples to load into the tester, see the <a href="/pacfunctions">PAC functions</a> page.</div>
+            <div class="p">Source code in my GitHub <a href="https://github.com/lucasnz/PAC-Tester">repo.</a></div>
+        </div>
+    </div>
+    <!-- Mozilla Firefox pac processing source:
+        https://searchfox.org/mozilla-central/source/netwerk/base/ascii_pac_utils.js -->
+    <script src="/js/ascii_pac_utils.js"></script>
+    <script src="/js/evalPac.js"></script>
+    <script>
+    // Load an example handed over from the PAC Functions page (/#pac=<encoded script>),
+    // then tidy the address bar so a reload shows the editor's current content.
+    if (window.location.hash.startsWith('#pac=')) {
+        try {
+            document.getElementById("pac_script").value = decodeURIComponent(window.location.hash.slice(5));
+        }
+        catch(e) {
+            console.log('Could not load example: ' + e.message);
+        }
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (!((navigator.userAgent).includes("Googlebot") || (navigator.userAgent).includes("Bingbot")))
+    {
+        var myCodeMirror = CodeMirror.fromTextArea(document.getElementById("pac_script"), {
+            lineNumbers: true,
+            tabindex: 0,
+            indentUnit: 4,
+            spellcheck: false,
+            autocorrect: false,
+            autocapitalize: false,
+            gutters: ["CodeMirror-lint-markers"],
+            lint: {options: {esversion: 2021}},
+            mode: "javascript"
+        });
+        window.JSHINT = JSHINT;
+    }
+    let oReq = new XMLHttpRequest();
+    oReq.onload = function () {
+        let ipv4_regex = /^(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)){3}$/gm;   
+        if (ipv4_regex.test(this.responseText))
+            document.getElementById("src_ip").value = this.responseText;
+    }
+    oReq.open("get", '/ip');
+    try {
+        oReq.send();
+    }
+    catch(e) {
+        appendLine('Error: IP Address lookup failed: ' + e.message, true);
+    }
+    </script>
+    <div id="pac_file" style="display: none;"></div>
+    </body>
+</html>
